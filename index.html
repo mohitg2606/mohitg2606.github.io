@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Mohit Kumar Gangavarapu — Python and Django developer." />
+  <meta name="theme-color" content="#f7f3e8" />
+  <title>Mohit Kumar Gangavarapu | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f3e8;
+      --panel: #fffaf0;
+      --panel2: #efe7d2;
+      --text: #242424;
+      --muted: #68635a;
+      --line: rgba(36, 36, 36, .14);
+      --accent: #c9a227;
+      --accent2: #d4b84b;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(circle at 80% 5%, rgba(201, 162, 39, .16), transparent 28rem),
+        radial-gradient(circle at 10% 35%, rgba(201, 162, 39, .08), transparent 25rem),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #242424;
+      color: #f7f3e8;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(247,243,232,.92); border-bottom: 1px solid var(--line); }
+    nav { position: relative; min-height: 72px; display: flex; align-items: center; gap: 24px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid rgba(201,162,39,.38); border-radius: 12px; padding: 0;
+      overflow: hidden; background: rgba(201,162,39,.10);
+      cursor: pointer;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+    .brand-text {
+      display: grid; line-height: 1.15; border: 0; padding: 0;
+      background: transparent; color: var(--text); font-family: inherit;
+      text-align: left; cursor: pointer;
+    }
+    .brand-text strong { font-size: 1rem; letter-spacing: -.02em; }
+    .brand-text small { margin-top: 4px; color: var(--muted); font-size: .72rem; font-weight: 600; }
+    .navlinks {
+      display: none; position: absolute; top: 58px; left: 0; z-index: 20;
+      min-width: 220px; padding: 10px; border: 1px solid var(--line);
+      border-radius: 14px; background: rgba(255,250,240,.98);
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      flex-direction: column; align-items: stretch; gap: 4px;
+      color: var(--muted); font-size: .9rem;
+    }
+    .navlinks.open { display: flex; }
+    .navlinks a { padding: 9px 12px; border-radius: 8px; }
+    .navlinks a:hover { background: rgba(201,162,39,.12); color: var(--accent); }
+    .navlinks .nav-cta {
+      padding: 9px 14px; border: 1px solid var(--accent); border-radius: 9px;
+      color: #242424; background: var(--accent); font-weight: 800;
+    }
+    .navlinks .nav-cta:hover { color: #242424; transform: translateY(-1px); }
+    .hero {
+      min-height: calc(100vh - 72px);
+      padding: 72px 0;
+      display: grid;
+      grid-template-columns: minmax(280px, .9fr) minmax(0, 1.55fr);
+      align-items: center;
+      gap: clamp(40px, 6vw, 72px);
+    }
+    .eyebrow { color: var(--accent); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(1.55rem, 2.8vw, 2.55rem); line-height: 1.08; letter-spacing: -.04em; margin: 14px 0 16px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 660px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 10px; font-weight: 750; font-size: .92rem; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { color: #242424; background: var(--accent); border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-photo {
+      width: min(100%, 310px);
+      aspect-ratio: 4 / 4.6;
+      justify-self: start;
+      align-self: center;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #fffaf0, #efe7d2);
+      box-shadow: 0 25px 80px rgba(36,36,36,.12);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    section { padding: 74px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 30px; }
+    .section-head .eyebrow { margin-bottom: 7px; }
+    h2.section-title { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.045em; margin: 0; line-height: 1.15; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; }
+    .card { background: rgba(255,250,240,.88); border: 1px solid var(--line); border-radius: 18px; padding: 25px; }
+    .card p { color: var(--muted); margin: 0; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 16px; background: var(--panel2); border: 1px solid var(--line); border-radius: 13px; }
+    .fact strong { display: block; font-size: .92rem; }
+    .fact span { color: var(--muted); font-size: .82rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 11px; }
+    .skill-group + .skill-group { margin-top: 14px; }
+    .skill-group h3 { margin: 0 0 8px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .skill { padding: 9px 14px; border-radius: 9px; background: rgba(201,162,39,.12); border: 1px solid rgba(201,162,39,.28); color: var(--text); font-size: .9rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project { display: flex; flex-direction: column; min-height: 250px; }
+    .project .number { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+    .project h3 { margin: 15px 0 9px; font-size: 1.16rem; line-height: 1.3; }
+    .project p { color: var(--muted); font-size: .92rem; margin: 0 0 22px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tags span { font-size: .74rem; color: var(--text); background: rgba(36,36,36,.06); padding: 5px 8px; border-radius: 6px; }
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 20px; }
+    .timeline-date { color: var(--accent); font-weight: 750; font-size: .9rem; padding-top: 3px; }
+    .timeline-item h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .timeline-item p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .list { margin: 10px 0 0; padding-left: 19px; color: var(--muted); }
+    .list li { margin: 7px 0; }
+    .contact { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .contact p { color: var(--muted); max-width: 570px; }
+    .contact-details { display: grid; gap: 10px; }
+    .contact-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(201,162,39,.32);
+      border-radius: 10px;
+      background: rgba(201,162,39,.10);
+      color: var(--text);
+    }
+    .contact-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+    .contact-label {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .contact-value {
+      display: block;
+      margin-top: 2px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .contact-form {
+      width: min(440px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .contact-form label { display: grid; gap: 5px; color: var(--muted); font-size: .78rem; font-weight: 750; }
+    .contact-form label.full { grid-column: 1 / -1; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 9px 10px;
+      font: inherit;
+      font-size: .88rem;
+    }
+    .contact-form textarea { min-height: 68px; resize: vertical; }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); outline: 2px solid rgba(201,162,39,.18); }
+    .send-message {
+      grid-column: 1 / -1;
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #242424;
+      padding: 11px 16px;
+      font: inherit;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .form-status {
+      grid-column: 1 / -1;
+      display: none;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(201,162,39,.38);
+      border-radius: 8px;
+      background: rgba(201,162,39,.12);
+      color: var(--text);
+      font-size: .82rem;
+    }
+    .form-status.show { display: block; }
+    footer { display: none; border-top: 1px solid var(--line); padding: 12px 0; color: var(--muted); font-size: .83rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    main { min-height: calc(100vh - 72px); }
+    main > .hero,
+    main > section { display: none; }
+    main > .hero.active,
+    main > section.active { display: block; }
+    main > .hero.active {
+      display: grid;
+      min-height: calc(100vh - 72px);
+      grid-template-columns: minmax(280px, .9fr) minmax(0, 1.55fr);
+      align-items: center;
+      gap: clamp(36px, 5vw, 64px);
+    }
+    main > section.active { min-height: calc(100vh - 72px); padding-top: 38px; padding-bottom: 38px; }
+    main > section.active .section-head { margin-bottom: 18px; }
+    main > section.active .card { padding: 18px; }
+    #resume { background: #fffdf7; color: #252525; }
+    .resume-page {
+      width: min(940px, 100%);
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 18px 55px rgba(36,36,36,.10);
+    }
+    .resume-header {
+      position: static !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 20px 30px 14px;
+      border-bottom: 3px solid var(--accent);
+      background: #f1eee4;
+    }
+    .resume-header h2 { margin: 0; font-size: 2.25rem; line-height: 1.05; letter-spacing: -.04em; }
+    .resume-header p {
+      margin: 7px 0 0;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .resume-location {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .resume-contact { min-width: 250px; text-align: right; color: var(--muted); font-size: .82rem; line-height: 1.8; }
+    .resume-contact a { color: var(--text); }
+    .resume-contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+    .resume-contact-icon {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      fill: currentColor;
+    }
+    .resume-body { display: grid; grid-template-columns: 1fr 260px; }
+    .resume-main { padding: 10px 30px 10px; }
+    .resume-sidebar { padding: 10px 22px 10px; border-left: 1px solid var(--line); background: #faf8f1; }
+    .resume-section + .resume-section { margin-top: 4px; }
+    .resume-section h3 {
+      margin: 0 0 3px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+      color: #252525;
+      font-size: .82rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .resume-section p { margin: 0; color: #5d5951; font-size: .82rem; line-height: 1.25; }
+    .resume-item + .resume-item { margin-top: 3px; }
+    .resume-item-head { display: flex; justify-content: space-between; gap: 16px; }
+    .resume-item h4 { margin: 0; font-size: .88rem; line-height: 1.2; }
+    .resume-item time { flex: 0 0 auto; color: #77715f; font-size: .78rem; font-weight: 700; }
+    .resume-item p { margin-top: 3px; }
+    .resume-list { margin: 0; padding-left: 17px; color: #5d5951; font-size: .82rem; line-height: 1.35; }
+    .resume-list li + li { margin-top: 3px; }
+    .resume-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .resume-tags span {
+      padding: 4px 7px;
+      border: 1px solid rgba(201,162,39,.30);
+      border-radius: 7px;
+      background: rgba(201,162,39,.10);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .resume-actions { width: min(940px, 100%); margin: 0 auto 14px; display: flex; justify-content: flex-end; gap: 10px; }
+    .resume-actions .btn { cursor: pointer; }
+    #resume.active { padding-top: 24px; padding-bottom: 24px; }
+    body.resume-view > header,
+    body.resume-view footer,
+    body.resume-view .skip-link { display: none; }
+    body.resume-view {
+      min-height: 100vh;
+      background: #dcd9d0;
+    }
+    body.resume-view main {
+      min-height: 100vh;
+    }
+    body.resume-view #resume.active {
+      min-height: 100vh;
+      padding: 18px 20px 36px;
+      border-top: 0;
+      background: #dcd9d0;
+    }
+    body.resume-view .resume-actions {
+      width: 210mm;
+      max-width: 100%;
+      margin-bottom: 10px;
+    }
+    body.resume-view .resume-page {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      border: 0;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(36,36,36,.22);
+    }
+    @media (max-width: 800px) {
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 64px 0;
+      }
+      .hero-photo { justify-self: center; align-self: auto; width: min(78%, 280px); margin: 0; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .resume-body { grid-template-columns: 1fr; }
+      .resume-sidebar { border-left: 0; border-top: 1px solid var(--line); }
+      .resume-header { flex-direction: column; }
+      .resume-contact { min-width: 0; text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .navlinks { top: 58px; left: 0; width: 220px; }
+      .navlinks.open { display: flex; }
+      .navlinks .nav-cta { width: 100%; text-align: center; }
+      .project-grid, .two-col { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 3px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form label.full { grid-column: auto; }
+      .send-message { grid-column: auto; }
+      section { padding: 58px 0; }
+      .resume-header { padding: 24px 20px 20px; }
+      .resume-main { padding: 22px 20px 26px; }
+      .resume-sidebar { padding: 22px 20px 26px; }
+      .resume-header h2 { font-size: 1.75rem; }
+      .resume-item-head { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .btn:hover { transform: none; }
+    }
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
+      body.resume-view > header, footer, .resume-actions { display: none !important; }
+      main { min-height: auto; }
+      main > section { display: none !important; }
+      main > section#resume { display: block !important; padding: 0 !important; border: 0; }
+      .resume-page {
+        width: 210mm;
+        height: 297mm;
+        max-height: 297mm;
+        overflow: hidden;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .resume-body { grid-template-columns: 1fr 230px; }
+      .resume-header { padding: 4mm 7mm 3mm; }
+      .resume-header h2 { font-size: 23pt; }
+      .resume-header p { margin-top: 2px; }
+      .resume-location { margin-top: 1px; font-size: 11pt; }
+      .resume-contact { font-size: 10.5pt; line-height: 1.28; }
+      .resume-contact-icon { width: 10px; height: 10px; flex-basis: 10px; }
+      .resume-main { padding: 2mm 7mm 1mm; }
+      .resume-sidebar { padding: 2mm 4mm 1mm; }
+      .resume-section + .resume-section { margin-top: 0.5mm; }
+      .resume-section h3 { margin-bottom: 0.5mm; padding-bottom: 0.25mm; font-size: 11pt; }
+      .resume-section p, .resume-list { font-size: 11pt; line-height: 1.12; }
+      .resume-list li + li { margin-top: 0.5mm; }
+      .resume-item + .resume-item { margin-top: 0.4mm; }
+      .resume-item h4 { font-size: 11.5pt; }
+      .resume-item time { font-size: 10.5pt; }
+      .resume-tags { gap: 3px; }
+      .resume-tags span { padding: 1px 4px; font-size: 7pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <nav class="wrap">
+      <div class="brand">
+        <button class="brand-mark" id="menuBtn" type="button" aria-label="Open profile menu" aria-controls="navlinks" aria-expanded="false">
+          <img src="mohit-profile.png" alt="" />
+        </button>
+        <button class="brand-text" id="homeBtn" type="button" aria-label="Return to home">
+          <strong>Mohit Kumar</strong>
+          <small>Python Developer</small>
+        </button>
+      </div>
+      <div class="navlinks" id="navlinks">
+        <a href="#home" data-panel="home">Home</a>
+        <a href="#about" data-panel="about">About</a>
+        <a href="#skills" data-panel="skills">Skills</a>
+        <a href="#projects" data-panel="projects">Projects</a>
+        <a href="#education" data-panel="education">Education</a>
+        <a href="#resume" data-panel="resume">Resume</a>
+        <a class="nav-cta" href="#contact" data-panel="contact">Contact Me</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap hero active" id="home">
+      <figure class="hero-photo">
+        <img src="mohit-profile.png" alt="Portrait of Mohit Kumar Gangavarapu" />
+      </figure>
+      <div>
+        <div class="eyebrow">Python · Django · Software Development</div>
+        <h1>Hi, I'm Mohit Kumar Gangavarapu.<br /><span>Building, learning</span><br />and growing through technology.</h1>
+        <p class="lead">I'm Mohit Kumar Gangavarapu, an IT graduate interested in Python development, web technologies and solving practical problems through software.</p>
+        <div class="actions">
+          <a class="btn primary" id="exploreWorkBtn" href="#projects">Explore my work ↘</a>
+          <a class="btn secondary" id="getInTouchBtn" href="#contact">Get in touch ↗</a>
+          <a class="btn primary" id="resumeBtn" href="#resume">View my resume ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="resume" data-panel-name="resume">
+      <div class="resume-actions">
+        <button class="btn secondary" type="button" id="backToHomeBtn">← Back to portfolio</button>
+        <button class="btn primary" type="button" id="downloadResumeBtn">View PDF</button>
+        <button class="btn primary" type="button" id="printResumeBtn">Print / Save PDF</button>
+      </div>
+      <article class="resume-page" aria-label="Mohit Kumar Gangavarapu resume">
+        <header class="resume-header">
+          <div>
+            <h2>Mohit Kumar Gangavarapu</h2>
+            <p>Python & Django Developer</p>
+            <span class="resume-location">Hyderabad, India</span>
+          </div>
+          <div class="resume-contact">
+            <a class="resume-contact-link" href="https://www.linkedin.com/in/mohit-kumar-gangavarapu-93498a457/" target="_blank" rel="noopener">
+              <svg class="resume-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/></svg>
+              LinkedIn Profile
+            </a><br />
+            <a class="resume-contact-link" href="https://github.com/mohitg2606" target="_blank" rel="noopener">
+              <svg class="resume-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.24c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18A10.9 10.9 0 0 1 12 6.04c.98 0 1.96.13 2.88.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.33c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+              github.com/mohitg2606
+            </a><br />
+            <a class="resume-contact-link" href="mailto:Mohit.g2606@gmail.com">
+              <svg class="resume-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+              Mohit.g2606@gmail.com
+            </a><br />
+            <a class="resume-contact-link" href="tel:+916302106886">
+              <svg class="resume-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2Z"/></svg>
+              +91 6302106886
+            </a>
+          </div>
+        </header>
+        <div class="resume-body">
+          <div class="resume-main">
+            <section class="resume-section">
+              <h3>Professional Summary</h3>
+              <p>Information Technology graduate with hands-on academic experience in Python, Django, machine learning and deep learning. Interested in building practical, reliable web applications and contributing to a collaborative software development team.</p>
+            </section>
+            <section class="resume-section">
+              <h3>Projects</h3>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>HR Employee Portal</h4>
+                  <time>Academic Project</time>
+                </div>
+                <p>Developed an HR portal using Python and Django for employee enrolment, salary package information and job location details.</p>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>Plant Growth & Yield Prediction</h4>
+                  <time>Academic Project</time>
+                </div>
+                <p>Applied deep learning models to sample data to forecast plant growth and crop yield.</p>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>Crop Yield Detection</h4>
+                  <time>Academic Project</time>
+                </div>
+                <p>Used machine learning algorithms to identify crop yield and assess soil fertility.</p>
+              </div>
+            </section>
+            <section class="resume-section">
+              <h3>Education</h3>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>B.Tech – Information Technology</h4>
+                  <time>2019 – 2023</time>
+                </div>
+                <p>QIS College of Engineering and Technology · 6.3 CGPA</p>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>Higher Secondary Education</h4>
+                  <time>2017 – 2019</time>
+                </div>
+                <p>Narayana Junior College · 5.8 CGPA</p>
+              </div>
+              <div class="resume-item">
+                <div class="resume-item-head">
+                  <h4>Secondary School Education</h4>
+                  <time>2017</time>
+                </div>
+                <p>Sri Somanatha Green Field Public School · 8.0 CGPA</p>
+              </div>
+            </section>
+          </div>
+          <aside class="resume-sidebar">
+            <section class="resume-section">
+              <h3>Technical Skills</h3>
+              <div class="resume-tags">
+                <span>Python</span>
+                <span>Django</span>
+                <span>C</span>
+                <span>HTML</span>
+              </div>
+            </section>
+            <section class="resume-section">
+              <h3>Tools</h3>
+              <ul class="resume-list">
+                <li>ServiceNow</li>
+                <li>GitHub</li>
+                <li>MS Office</li>
+              </ul>
+            </section>
+            <section class="resume-section">
+              <h3>Certifications</h3>
+              <ul class="resume-list">
+                <li>C Programming – Brilliant Computers</li>
+                <li>Python Programming – E-Learn Infotech</li>
+              </ul>
+            </section>
+            <section class="resume-section">
+              <h3>Achievements</h3>
+              <ul class="resume-list">
+                <li>Student Organizer – QIS Fest 2022</li>
+                <li>NSS participant during B.Tech</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" data-panel-name="about">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2 class="section-title">Curious mind. Practical approach.</h2></div>
+        <div class="about-grid">
+          <div class="card">
+            <p>I'm an Information Technology graduate from QIS College of Engineering and Technology. I enjoy learning technologies and applying them to real-world use cases. My academic projects gave me exposure to Python, Django, machine learning and deep learning concepts. I'm looking for opportunities where I can contribute, keep learning and grow as a software developer.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>Education</strong><span>B.Tech – Information Technology</span></div>
+            <div class="fact"><strong>Core interest</strong><span>Python & web development</span></div>
+            <div class="fact"><strong>Based in</strong><span>Hyderabad, India</span></div>
+            <div class="fact"><strong>Open to</strong><span>Developer opportunities</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" data-panel-name="skills">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">What I work with</div><h2 class="section-title">Technical skills</h2></div>
+        <div class="card">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <div class="skills">
+              <span class="skill">Python</span>
+              <span class="skill">Django</span>
+              <span class="skill">C</span>
+              <span class="skill">HTML</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Known Tools</h3>
+            <div class="skills">
+              <span class="skill">ServiceNow</span>
+              <span class="skill">GitHub</span>
+              <span class="skill">MS Office</span>
+            </div>
+          </div>
+          <p style="margin-top:18px;font-size:.86rem">Skills listed from my current resume. I continue to build on these through practice and project work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-panel-name="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Selected academic work</div><h2 class="section-title">Projects I've worked on</h2></div>
+        <div class="project-grid">
+          <article class="card project">
+            <div class="number">PROJECT 01</div>
+            <h3>Plant Growth & Yield Prediction</h3>
+            <p>Applied deep learning models to collected sample data to forecast plant growth and crop yield.</p>
+            <div class="tags"><span>Deep Learning</span><span>Prediction</span><span>Data</span></div>
+          </article>
+          <article class="card project">
+            <div class="number">PROJECT 02</div>
+            <h3>Crop Yield Detection</h3>
+            <p>Used machine learning algorithms to identify crop yield and assess soil fertility.</p>
+            <div class="tags"><span>Machine Learning</span><span>Agriculture</span><span>Analytics</span></div>
+          </article>
+          <article class="card project">
+            <div class="number">PROJECT 03</div>
+            <h3>HR Employee Portal</h3>
+            <p>Developed an employee portal using Python and Django to support HR operations such as enrolment, salary package details and job location information.</p>
+            <div class="tags"><span>Python</span><span>Django</span><span>HR Portal</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" data-panel-name="education">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Learning journey</div><h2 class="section-title">Education</h2></div>
+        <div class="card timeline">
+          <div class="timeline-item"><div class="timeline-date">2019 – 2023</div><div><h3>B.Tech, Information Technology</h3><p>QIS College of Engineering and Technology · 6.3 CGPA</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2017 – 2019</div><div><h3>Higher Secondary Education </h3><p>Narayana Junior College · 5.8 CGPA</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2017</div><div><h3>Secondary School Education</h3><p>Sri Somanatha Green Field Public School · 8.0 CGPA</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" data-panel-name="highlights">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Beyond the classroom</div><h2 class="section-title">Certifications & achievements</h2></div>
+        <div class="two-col">
+          <div class="card"><h3>Certifications</h3><ul class="list"><li>C Programming Certification – Brilliant Computers</li><li>Python Programming Certification – E-Learn Infotech</li></ul></div>
+          <div class="card"><h3>Activities & achievements</h3><ul class="list"><li>Participated in NSS during B.Tech.</li><li>Student Organizer for QIS Fest 2022, a national-level annual techno-management fest.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" data-panel-name="contact">
+      <div class="wrap contact">
+        <div>
+          <div class="eyebrow">Let's connect</div>
+          <h2 class="section-title">Have an opportunity or idea?</h2>
+          <p>I'd be happy to connect, discuss software development opportunities and learn from people building useful products.</p>
+          <div class="contact-details">
+            <a class="contact-item" href="https://www.linkedin.com/in/mohit-kumar-gangavarapu-93498a457/" target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.54V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/></svg>
+              </span>
+              <span><span class="contact-label">LinkedIn</span><span class="contact-value">Mohit Kumar Gangavarapu ↗</span></span>
+            </a>
+            <a class="contact-item" href="https://github.com/mohitg2606" target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.24c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18A10.9 10.9 0 0 1 12 6.04c.98 0 1.96.13 2.88.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.68.42.36.79 1.07.79 2.16v3.33c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+              </span>
+              <span><span class="contact-label">GitHub</span><span class="contact-value">github.com/mohitg2606 ↗</span></span>
+            </a>
+            <a class="contact-item" href="mailto:Mohit.g2606@gmail.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+              </span>
+              <span><span class="contact-label">Email</span><span class="contact-value">Mohit.g2606@gmail.com</span></span>
+            </a>
+            <a class="contact-item" href="tel:+916302106886">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1.02l-2.21 2.2Z"/></svg>
+              </span>
+              <span><span class="contact-label">Phone</span><span class="contact-value">+91 6302106886</span></span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" action="https://formsubmit.co/Mohit.g2606@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New portfolio contact message" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_replyto" value="" />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Mail
+            <input type="email" name="email" placeholder="Your email" required />
+          </label>
+          <label class="full">
+            Subject
+            <input type="text" name="subject" placeholder="What is this about?" required />
+          </label>
+          <label class="full">
+            Role Offered
+            <input type="text" name="role" placeholder="Job role or opportunity" />
+          </label>
+          <label class="full">
+            What impressed you in my profile?
+            <textarea name="impression" placeholder="Share what caught your attention"></textarea>
+          </label>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <button class="send-message" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Mohit Kumar Gangavarapu</span><span>Designed & built with HTML, CSS and JavaScript.</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const exploreWorkBtn = document.getElementById('exploreWorkBtn');
+    const getInTouchBtn = document.getElementById('getInTouchBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const printResumeBtn = document.getElementById('printResumeBtn');
+    const downloadResumeBtn = document.getElementById('downloadResumeBtn');
+    const navlinks = document.getElementById('navlinks');
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    function setMenu(open) {
+      navlinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+    function showPanel(panelName) {
+      document.querySelectorAll('main > .hero, main > section').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.body.classList.toggle('resume-view', panelName === 'resume');
+      const panel = document.getElementById(panelName);
+      if (panel) {
+        panel.classList.add('active');
+      }
+    }
+    menuBtn.addEventListener('click', () => {
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    homeBtn.addEventListener('click', () => {
+      showPanel('home');
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    exploreWorkBtn.addEventListener('click', event => {
+      event.preventDefault();
+      showPanel('projects');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    getInTouchBtn.addEventListener('click', event => {
+      event.preventDefault();
+      showPanel('contact');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    resumeBtn.addEventListener('click', event => {
+      event.preventDefault();
+      showPanel('resume');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    backToHomeBtn.addEventListener('click', () => {
+      showPanel('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    printResumeBtn.addEventListener('click', () => window.print());
+    downloadResumeBtn.addEventListener('click', async () => {
+      try {
+        const response = await fetch('Mohit%20kumar%20resume.pdf');
+        if (!response.ok) {
+          throw new Error('Resume PDF could not be loaded');
+        }
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Mohit Kumar Gangavarapu Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        window.location.href = 'Mohit%20kumar%20resume.pdf';
+      }
+    });
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      data.set('_replyto', String(data.get('email') || ''));
+      data.set('_subject', `Portfolio enquiry: ${data.get('subject') || 'Contact message'}`);
+
+      formStatus.textContent = 'Sending your message...';
+      formStatus.classList.add('show');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/Mohit.g2606@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        const result = await response.json();
+
+        if (!response.ok || (result.success !== true && result.success !== 'true')) {
+          throw new Error(result.message || 'The message could not be sent');
+        }
+
+        formStatus.textContent = 'Message sent successfully. Mohit will receive it by email.';
+        contactForm.reset();
+      } catch (error) {
+        formStatus.textContent = `Could not send the message: ${error.message}`;
+      }
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    navlinks.querySelectorAll('[data-panel]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        showPanel(link.dataset.panel);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setMenu(false);
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.brand') && !event.target.closest('.navlinks')) {
+        setMenu(false);
+      }
+    });
+  </script>
+</body>
+</html>
